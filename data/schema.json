@@ -1,0 +1,137 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Fund",
+  "description": "Canadian mutual fund data structure for MVP",
+  "type": "object",
+  "required": ["id", "name", "provider", "category", "riskLevel", "mer", "returns"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier (provider_fundcode)",
+      "examples": ["fidelity_fid123"]
+    },
+    "name": {
+      "type": "string",
+      "description": "Full fund name",
+      "examples": ["Fidelity Canadian Growth Fund"]
+    },
+    "provider": {
+      "type": "string",
+      "enum": ["fidelity", "mackenzie", "rbc", "ci", "dynamic", "agf", "td", "bmo", "manulife", "sunlife"],
+      "description": "Fund provider/company"
+    },
+    "fundCode": {
+      "type": "string",
+      "description": "Official fund code",
+      "examples": ["FID1234"]
+    },
+    "series": {
+      "type": "string",
+      "enum": ["A", "B", "F", "O", "T", "S"],
+      "description": "Fund series (A=front-end, F=fee-based, etc.)",
+      "default": "A"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "canadian_equity",
+        "us_equity",
+        "global_equity",
+        "international_equity",
+        "emerging_markets",
+        "fixed_income",
+        "money_market",
+        "balanced",
+        "dividend_income",
+        "sector_specific",
+        "target_date"
+      ],
+      "description": "Fund category/asset class"
+    },
+    "categoryLabel": {
+      "type": "string",
+      "description": "Human-readable category name",
+      "examples": ["Canadian Equity", "Global Balanced"]
+    },
+    "riskLevel": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Risk level: 1=Low, 2=Low-Medium, 3=Medium, 4=Medium-High, 5=High"
+    },
+    "riskLabel": {
+      "type": "string",
+      "enum": ["Low", "Low-Medium", "Medium", "Medium-High", "High"],
+      "description": "Human-readable risk level"
+    },
+    "mer": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Management Expense Ratio (%)",
+      "examples": [1.25, 2.1]
+    },
+    "returns": {
+      "type": "object",
+      "description": "Historical returns (%)",
+      "properties": {
+        "ytd": { "type": "number", "description": "Year-to-date return" },
+        "1yr": { "type": "number", "description": "1-year return" },
+        "3yr": { "type": "number", "description": "3-year annualized return" },
+        "5yr": { "type": "number", "description": "5-year annualized return" },
+        "10yr": { "type": "number", "description": "10-year annualized return" },
+        "sinceInception": { "type": "number", "description": "Return since inception" }
+      },
+      "required": ["1yr", "3yr", "5yr"]
+    },
+    "objective": {
+      "type": "string",
+      "enum": ["growth", "income", "balanced", "capital_preservation"],
+      "description": "Primary investment objective"
+    },
+    "minInvestment": {
+      "type": "number",
+      "description": "Minimum initial investment ($)",
+      "default": 500
+    },
+    "inceptionDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Fund inception date",
+      "examples": ["2010-05-15"]
+    },
+    "aum": {
+      "type": "number",
+      "description": "Assets under management ($ millions)"
+    },
+    "distribution": {
+      "type": "string",
+      "enum": ["monthly", "quarterly", "annually", "none"],
+      "description": "Distribution frequency"
+    },
+    "yield": {
+      "type": "number",
+      "description": "Current yield/distribution rate (%)"
+    },
+    "fundFactsUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "Link to Fund Facts document"
+    },
+    "description": {
+      "type": "string",
+      "description": "Short fund description (1-2 sentences)"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Searchable tags",
+      "examples": [["dividend", "blue-chip", "large-cap"]]
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date",
+      "description": "Last data update date"
+    }
+  }
+}
